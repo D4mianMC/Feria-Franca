@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feria Franca 1911</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE SELECCIÓN DE ROL -->
+    <div id="pantallaRol" class="contenedor">
+        <h1>🛒 Feria Franca 1911</h1>
+        <p style="font-size:20px; color:#5a381e; margin-bottom: 20px;">Elegí tu rol para comenzar:</p>
+
+        <div class="roles-grid">
+
+            <button class="rol-btn" onclick="seleccionarRol('ciudadano')">
+                <span class="rol-icono">🧑</span>
+                <span class="rol-nombre">Ciudadano</span>
+                <span class="rol-info">💰 $25 iniciales<br>💵 $5 por día</span>
+            </button>
+
+            <button class="rol-btn" onclick="seleccionarRol('comerciante')">
+                <span class="rol-icono">🏪</span>
+                <span class="rol-nombre">Comerciante</span>
+                <span class="rol-info">💰 $30 iniciales<br>💵 $10 por día<br>🔁 Vende a mejor precio</span>
+            </button>
+
+            <button class="rol-btn" onclick="seleccionarRol('granjero')">
+                <span class="rol-icono">👨‍🌾</span>
+                <span class="rol-nombre">Granjero</span>
+                <span class="rol-info">💰 $40 iniciales<br>💵 $15 por día</span>
+            </button>
+
+            <button class="rol-btn" onclick="seleccionarRol('inspector')">
+                <span class="rol-icono">⚖️</span>
+                <span class="rol-nombre">Inspector</span>
+                <span class="rol-info">💰 $50 iniciales<br>💵 $20 por día</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL DEL JUEGO (oculta al inicio) -->
+    <div id="pantallaJuego" class="contenedor" style="display:none;">
+
+        <h1>🛒 Feria Franca 1911</h1>
+
+        <p><strong>💰 Dinero:</strong> $<span id="dinero">0</span></p>
+        <p><strong>📅 Día:</strong> <span id="dia">1</span> / <span id="diasTotales">20</span></p>
+
+        <p><strong>👤 Rol:</strong> <span id="rol">---</span></p>
+        <p><strong>💵 Salario diario:</strong> $<span id="salario">0</span></p>
+        <p><strong>💼 Estado:</strong> <span id="estadoEmpleo">✅ Empleado</span></p>
+
+        <hr>
+
+        <p>🍗 Comida: <span id="comida">100</span></p>
+        <p>😋 Hambre: <span id="hambre">0</span></p>
+        <p>❤️ Salud: <span id="salud">100</span></p>
+        <p>📦 Mercadería: <span id="mercaderia">0</span></p>
+
+        <hr>
+
+        <h2>Comprar alimentos</h2>
+
+        <button onclick="comprar('Pan', precioPan)">
+            🍞 Pan ($<span id="precioPan">5</span>)
+        </button>
+
+        <button onclick="comprar('Leche', precioLeche)">
+            🥛 Leche ($<span id="precioLeche">8</span>)
+        </button>
+
+        <button onclick="comprar('Frutas', precioFrutas)">
+            🍎 Frutas ($<span id="precioFrutas">10</span>)
+        </button>
+
+        <button onclick="comprar('Verduras', precioVerduras)">
+            🥬 Verduras ($<span id="precioVerduras">12</span>)
+        </button>
+
+        <button onclick="comprar('Carne', precioCarne)">
+            🥩 Carne ($<span id="precioCarne">20</span>)
+        </button>
+
+        <hr>
+
+        <h2>🏪 Comercio</h2>
+
+        <button onclick="comprarMercaderia()">
+            📦 Comprar Mercadería ($10)
+        </button>
+
+        <button onclick="venderMercaderia()">
+            💰 Vender Mercadería
+        </button>
+
+        <br><br>
+
+        <button class="dia" onclick="siguienteDia()">
+            ➡️ Siguiente Día
+        </button>
+
+        <h3 id="evento">Comienza la semana...</h3>
+
+    </div>
+
+    <!-- MODAL PARA ELEGIR NUEVO TRABAJO -->
+    <div id="modalTrabajo" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:999; display:none; align-items:center; justify-content:center;">
+        <div class="contenedor" style="width:500px; max-width:90%; margin:0 auto;">
+            <h2>💼 ¡Conseguiste un nuevo trabajo!</h2>
+            <p>Elegí tu nuevo rol:</p>
+            <div class="roles-grid">
+                <button class="rol-btn" onclick="seleccionarNuevoRol('ciudadano')">
+                    <span class="rol-icono">🧑</span>
+                    <span class="rol-nombre">Ciudadano</span>
+                    <span class="rol-info">💵 $5 por día</span>
+                </button>
+                <button class="rol-btn" onclick="seleccionarNuevoRol('comerciante')">
+                    <span class="rol-icono">🏪</span>
+                    <span class="rol-nombre">Comerciante</span>
+                    <span class="rol-info">💵 $10 por día</span>
+                </button>
+                <button class="rol-btn" onclick="seleccionarNuevoRol('granjero')">
+                    <span class="rol-icono">👨‍🌾</span>
+                    <span class="rol-nombre">Granjero</span>
+                    <span class="rol-info">💵 $15 por día</span>
+                </button>
+                <button class="rol-btn" onclick="seleccionarNuevoRol('inspector')">
+                    <span class="rol-icono">⚖️</span>
+                    <span class="rol-nombre">Inspector</span>
+                    <span class="rol-info">💵 $20 por día</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
